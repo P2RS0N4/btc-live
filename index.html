@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>BTC Live Price</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 80px; }
+    .price { font-size: 60px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>BTC/USDT Live Price</h2>
+<div class="price" id="price">Loading...</div>
+
+<script>
+async function getPrice() {
+  const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");
+  const data = await res.json();
+  document.getElementById("price").innerText = "$" + Number(data.price).toLocaleString();
+}
+getPrice();
+setInterval(getPrice, 1000);
+</script>
+
+</body>
+</html>
